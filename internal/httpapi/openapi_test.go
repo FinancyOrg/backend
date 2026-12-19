@@ -75,6 +75,9 @@ func assertOpenAPICoversRoutes(t *testing.T, raw []byte, routes []route) {
 	if doc.OpenAPI != "3.0.3" {
 		t.Fatalf("openapi %q", doc.OpenAPI)
 	}
+	if doc.Info.Version != openAPIInfoVersion {
+		t.Fatalf("info.version %q, want %q", doc.Info.Version, openAPIInfoVersion)
+	}
 	scheme, ok := doc.Components.SecuritySchemes["sessionCookie"]
 	if !ok || scheme.In != "cookie" || scheme.Name != auth.SessionCookieName {
 		t.Fatalf("session cookie scheme %+v", scheme)

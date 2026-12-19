@@ -9,9 +9,12 @@ import (
 	"strings"
 	"unicode"
 
-	version "github.com/FinancyOrg/backend"
 	"github.com/FinancyOrg/backend/internal/auth"
 )
+
+// openAPIInfoVersion is the OpenAPI document version. It stays independent of
+// VERSION so the repo's automatic patch bump does not stale the committed spec.
+const openAPIInfoVersion = "1.0.0"
 
 //go:generate env UPDATE_OPENAPI=1 go test -count=1 -timeout 60s -run ^TestOpenAPISpecMatchesRoutes$
 
@@ -164,10 +167,11 @@ func buildOpenAPI(routes []route) (*openAPIDoc, error) {
 		OpenAPI: "3.0.3",
 		Info: openAPIInfo{
 			Title:   "Financy HTTP API",
-			Version: version.String(),
+			Version: openAPIInfoVersion,
 			Description: "Path-only OpenAPI 3 document generated from (*httpapi.Server).routes() in internal/httpapi/server.go. " +
 				"Each registered method and path template is one operation. Path parameters come from {name} segments. " +
 				"Public routes declare security: []; every other route requires the " + auth.SessionCookieName + " session cookie. " +
+				"The process version is reported by GET /api/health, not by this document. " +
 				"Request bodies, query parameters, response schemas, status codes, implicit HEAD, 405 Allow, and middleware-only outcomes (401, 429) are omitted. " +
 				"POST /api/auth/dev is registered and returns 404 unless local DEV_LOGIN is set. POST /api/exchanges is registered and always returns 410. " +
 				"Regenerate with go generate ./internal/httpapi (see docs/technical/12-http-api.md).",
