@@ -57,6 +57,7 @@ type route struct {
 func (s *Server) routes() []route {
 	return []route{
 		{"GET", "/api/health", s.health, true},
+		{"GET", OpenAPISpecPath, s.getOpenAPI, true},
 		{"GET", "/api/db/firestore", s.firestore, true},
 		{"GET", "/api/db/mongo", s.firestore, true},
 		{"POST", "/api/auth/google", s.postAuthGoogle, true},
@@ -107,8 +108,8 @@ func (s *Server) routes() []route {
 }
 
 // New builds the full handler chain: security headers, then rate limiting,
-// then session auth, then the mux. Auth is mandatory — there is no
-// unauthenticated mode.
+// then unmatched-route 404s, then session auth, then the mux. Auth is
+// mandatory — there is no unauthenticated mode.
 func New(svc *ledger.Service, a *Auth) http.Handler {
 	return (&Server{Ledger: svc, Auth: a}).Handler()
 }
@@ -131,9 +132,11 @@ func (s *Server) Handler() http.Handler {
 		}
 	}
 
+	// Unmatched routes 404 before session auth so a caller without a cookie
+	// still learns to read GET /api/openapi.json. Matched routes keep 401.
 	return auth.SecureHeaders(
 		auth.NewRateLimiter(10, 20).Wrap(
-			auth.RequireSession(s.Auth.Sessions, public)(mux)))
+			unmatchedOrMux(mux, auth.RequireSession(s.Auth.Sessions, public)(mux))))
 }
 
 func (s *Server) health(w http.ResponseWriter, _ *http.Request) {

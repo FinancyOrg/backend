@@ -155,6 +155,7 @@ func TestPublicEndpointsReachable(t *testing.T) {
 		want               int
 	}{
 		{"GET", "/api/health", "", http.StatusOK},
+		{"GET", "/api/openapi.json", "", http.StatusOK},
 		{"GET", "/api/db/firestore", "", http.StatusServiceUnavailable},
 		{"POST", "/api/auth/google", "{}", http.StatusBadRequest}, // reachable, rejects empty body
 		{"POST", "/api/auth/logout", "", http.StatusNoContent},
@@ -176,5 +177,67 @@ func TestPublicEndpointsReachable(t *testing.T) {
 		if rec.Code != c.want {
 			t.Errorf("%s %s: status %d, want %d", c.method, c.path, rec.Code, c.want)
 		}
+	}
+}
+
+func TestOpenAPIEndpointServesGeneratedSpec(t *testing.T) {
+	h := New(nil, testAuthStack(t, nil))
+	req := httptest.NewRequest(http.MethodGet, OpenAPISpecPath, nil)
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status %d", rec.Code)
+	}
+	if ct := rec.Header().Get("Content-Type"); !strings.HasPrefix(ct, "application/json") {
+		t.Fatalf("content-type %q", ct)
+	}
+	want, err := marshalOpenAPI((&Server{}).routes())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if rec.Body.String() != string(want) {
+		t.Fatal("served spec does not match the generated document")
+	}
+}
+
+func TestUnmatchedRoutePointsAtOpenAPI(t *testing.T) {
+	h := New(nil, testAuthStack(t, nil))
+
+	req := httptest.NewRequest(http.MethodGet, "/api/does-not-exist", nil)
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusNotFound {
+		t.Fatalf("no cookie: status %d, want 404", rec.Code)
+	}
+	var body map[string]string
+	if err := json.NewDecoder(rec.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	if body["error"] != "NotFound" || !strings.Contains(body["message"], OpenAPISpecPath) {
+		t.Fatalf("body %+v", body)
+	}
+
+	req = httptest.NewRequest(http.MethodPost, "/api/health", nil)
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusMethodNotAllowed {
+		t.Fatalf("wrong method: status %d, want 405", rec.Code)
+	}
+	if allow := rec.Header().Get("Allow"); !strings.Contains(allow, "GET") {
+		t.Fatalf("Allow %q", allow)
+	}
+
+	req = httptest.NewRequest(http.MethodPost, "/api/auth/dev", nil)
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusNotFound {
+		t.Fatalf("disabled dev login: status %d", rec.Code)
+	}
+	body = map[string]string{}
+	if err := json.NewDecoder(rec.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(body["message"], OpenAPISpecPath) {
+		t.Fatalf("disabled dev login body %+v", body)
 	}
 }

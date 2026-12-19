@@ -65,16 +65,16 @@ Version is the single line in [`VERSION`](VERSION). The health endpoint reports 
 
 ## OpenAPI spec
 
-A path-only OpenAPI 3 document lives at [`docs/openapi.json`](docs/openapi.json). It is generated from the route table in `internal/httpapi/server.go` and committed so it can be read without running the server. It lists every registered method and path, path parameters, and whether the route is public or requires the `__session` cookie. Request and response bodies are omitted because the handlers do not declare typed contracts.
+An OpenAPI 3 document lives at [`docs/openapi.json`](docs/openapi.json) and is served at `GET /api/openapi.json`. It is generated from the route table in `internal/httpapi/server.go` and the matching handlers. It lists every registered method and path, path and query parameters, request bodies, response schemas, status codes, and whether the route is public or requires the `__session` cookie. Amounts are decimal strings.
 
-Regenerate after changing `routes()`:
+Regenerate after changing `routes()` or a handler contract:
 
 ```bash
 go generate ./internal/httpapi
 # or: make openapi
 ```
 
-`go test ./internal/httpapi` fails if the committed file drifts from the route table. Read the spec from `docs/openapi.json` in the repository.
+`go test ./internal/httpapi` fails if the committed file drifts from the route table. An unmatched method and path returns JSON 404 whose message says to check `GET /api/openapi.json`.
 
 ## Handbook
 

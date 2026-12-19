@@ -2,15 +2,15 @@
 
 JSON, session cookie `__session`. Copy auth, rate limit, security headers, public vs protected table from `httpapi/server.go`. Amounts as strings.
 
-The machine-readable inventory is [`docs/openapi.json`](../openapi.json), generated from `(*httpapi.Server).routes()` and committed in the repo. It is path-only: one operation per table row, path parameters from `{name}`, cookie security on protected routes, and `security: []` on public routes. Bodies, query parameters, and status codes are omitted. Read the spec from that committed file.
+The machine-readable contract is [`docs/openapi.json`](../openapi.json), generated from `(*httpapi.Server).routes()` and the matching handlers, and served at `GET /api/openapi.json`. It documents one operation per table row: path parameters from `{name}`, query parameters, request bodies, response schemas, status codes, cookie security on protected routes, and `security: []` on public routes. Amounts are decimal strings.
 
-Regenerate after a route change:
+Regenerate after a route or handler-contract change:
 
 ```bash
 go generate ./internal/httpapi
 ```
 
-`TestOpenAPISpecMatchesRoutes` fails `go test ./internal/httpapi` when the committed spec drifts from `routes()`.
+`TestOpenAPISpecMatchesRoutes` fails `go test ./internal/httpapi` when the committed spec drifts from `routes()`. An unmatched method and path returns 404 `{"error":"NotFound","message":"No route matches this request. Check GET /api/openapi.json for the API surface."}` even without a session cookie.
 
 Reports are in **functional currency \(F\)**. `reportingCommodityId` /
 `commodityId` on payloads are \(F\), so the client never guesses.
@@ -20,7 +20,9 @@ Reports are in **functional currency \(F\)**. `reportingCommodityId` /
 | Method | Path |
 |---|---|
 | GET | `/api/health` |
+| GET | `/api/openapi.json` |
 | GET | `/api/db/firestore` (ping Mongo; name may become `/api/db/mongo`) |
+| GET | `/api/db/mongo` |
 | POST | `/api/auth/google` |
 | POST | `/api/auth/dev` (local only) |
 | POST | `/api/auth/logout` |

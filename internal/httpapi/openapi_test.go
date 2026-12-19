@@ -101,8 +101,8 @@ func assertOpenAPICoversRoutes(t *testing.T, raw []byte, routes []route) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if len(op.Parameters) != len(wantParams) {
-			t.Errorf("%s %s: parameters %d, want %d", rt.method, rt.pattern, len(op.Parameters), len(wantParams))
+		if len(op.Parameters) < len(wantParams) {
+			t.Errorf("%s %s: parameters %d, want at least %d path params", rt.method, rt.pattern, len(op.Parameters), len(wantParams))
 		}
 		for i := range wantParams {
 			if i >= len(op.Parameters) {
@@ -111,6 +111,31 @@ func assertOpenAPICoversRoutes(t *testing.T, raw []byte, routes []route) {
 			if op.Parameters[i].Name != wantParams[i].Name || op.Parameters[i].In != "path" || !op.Parameters[i].Required {
 				t.Errorf("%s %s: parameter %+v, want %+v", rt.method, rt.pattern, op.Parameters[i], wantParams[i])
 			}
+		}
+		for _, param := range op.Parameters[len(wantParams):] {
+			if param.In != "query" {
+				t.Errorf("%s %s: extra parameter %+v is not a query parameter", rt.method, rt.pattern, param)
+			}
+		}
+		if len(op.Responses) == 0 {
+			t.Errorf("%s %s: no responses", rt.method, rt.pattern)
+		}
+		if _, ok := op.Responses["429"]; !ok {
+			t.Errorf("%s %s: missing 429", rt.method, rt.pattern)
+		}
+		if !rt.public {
+			if _, ok := op.Responses["401"]; !ok {
+				t.Errorf("%s %s: missing 401", rt.method, rt.pattern)
+			}
+		}
+		documented := false
+		for status := range op.Responses {
+			if status != "401" && status != "429" && status != "500" {
+				documented = true
+			}
+		}
+		if !documented {
+			t.Errorf("%s %s: responses only cover middleware outcomes", rt.method, rt.pattern)
 		}
 
 		if op.Security == nil {
@@ -138,5 +163,37 @@ func assertOpenAPICoversRoutes(t *testing.T, raw []byte, routes []route) {
 	}
 	if ops != len(routes) || seen != len(routes) {
 		t.Errorf("spec has %d operations, routes() has %d", ops, len(routes))
+	}
+	if len(doc.Components.Schemas) == 0 {
+		t.Error("spec has no component schemas")
+	}
+	fx, ok := doc.Paths["/api/v1/fx/rate"]["get"]
+	if !ok {
+		t.Fatal("missing GET /api/v1/fx/rate")
+	}
+	requiredQuery := map[string]bool{}
+	for _, param := range fx.Parameters {
+		if param.In == "query" && param.Required {
+			requiredQuery[param.Name] = true
+		}
+	}
+	if !requiredQuery["from"] || !requiredQuery["to"] {
+		t.Errorf("fx rate query params %+v", fx.Parameters)
+	}
+	created, ok := doc.Paths["/api/v1/transaction"]["post"]
+	if !ok || created.RequestBody == nil {
+		t.Fatal("POST /api/v1/transaction is missing a request body")
+	}
+	if _, ok := doc.Paths[OpenAPISpecPath]["get"]; !ok {
+		t.Fatal("spec does not document GET " + OpenAPISpecPath)
+	}
+}
+
+func TestOpenAPIRejectsMissingContract(t *testing.T) {
+	_, err := marshalOpenAPI([]route{
+		{"GET", "/api/not-a-real-route", nil, true},
+	})
+	if err == nil {
+		t.Fatal("expected a route without a contract to fail")
 	}
 }
