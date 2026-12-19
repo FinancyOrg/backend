@@ -1,0 +1,1036 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Financy HTTP API",
+    "version": "0.0.2",
+    "description": "Path-only OpenAPI 3 document generated from (*httpapi.Server).routes() in internal/httpapi/server.go. Each registered method and path template is one operation. Path parameters come from {name} segments. Public routes declare security: []; every other route requires the __session session cookie. Request bodies, query parameters, response schemas, status codes, implicit HEAD, 405 Allow, and middleware-only outcomes (401, 429) are omitted. POST /api/auth/dev is registered and returns 404 unless local DEV_LOGIN is set. POST /api/exchanges is registered and always returns 410. Regenerate with go generate ./internal/httpapi (see docs/technical/12-http-api.md)."
+  },
+  "tags": [
+    {
+      "name": "health"
+    },
+    {
+      "name": "db"
+    },
+    {
+      "name": "auth"
+    },
+    {
+      "name": "config"
+    },
+    {
+      "name": "commodities"
+    },
+    {
+      "name": "accounts"
+    },
+    {
+      "name": "journal-entries"
+    },
+    {
+      "name": "exchanges"
+    },
+    {
+      "name": "balances"
+    },
+    {
+      "name": "prices"
+    },
+    {
+      "name": "net-worth"
+    },
+    {
+      "name": "v1/transaction"
+    },
+    {
+      "name": "v1/fx"
+    },
+    {
+      "name": "v1/retranslate"
+    },
+    {
+      "name": "v1/view"
+    },
+    {
+      "name": "v1/cache"
+    }
+  ],
+  "paths": {
+    "/api/accounts": {
+      "get": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "GET /api/accounts",
+        "operationId": "get_api_accounts",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "POST /api/accounts",
+        "operationId": "post_api_accounts",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/accounts/{id}": {
+      "delete": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "DELETE /api/accounts/{id}",
+        "operationId": "delete_api_accounts_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "GET /api/accounts/{id}",
+        "operationId": "get_api_accounts_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "PATCH /api/accounts/{id}",
+        "operationId": "patch_api_accounts_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/accounts/{id}/balance": {
+      "get": {
+        "tags": [
+          "accounts"
+        ],
+        "summary": "GET /api/accounts/{id}/balance",
+        "operationId": "get_api_accounts_id_balance",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/auth/dev": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /api/auth/dev",
+        "operationId": "post_api_auth_dev",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/auth/google": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /api/auth/google",
+        "operationId": "post_api_auth_google",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /api/auth/logout",
+        "operationId": "post_api_auth_logout",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "GET /api/auth/me",
+        "operationId": "get_api_auth_me",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/balances": {
+      "get": {
+        "tags": [
+          "balances"
+        ],
+        "summary": "GET /api/balances",
+        "operationId": "get_api_balances",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/commodities": {
+      "get": {
+        "tags": [
+          "commodities"
+        ],
+        "summary": "GET /api/commodities",
+        "operationId": "get_api_commodities",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "commodities"
+        ],
+        "summary": "POST /api/commodities",
+        "operationId": "post_api_commodities",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/config": {
+      "get": {
+        "tags": [
+          "config"
+        ],
+        "summary": "GET /api/config",
+        "operationId": "get_api_config",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "config"
+        ],
+        "summary": "PUT /api/config",
+        "operationId": "put_api_config",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/config/default-currency": {
+      "get": {
+        "tags": [
+          "config"
+        ],
+        "summary": "GET /api/config/default-currency",
+        "operationId": "get_api_config_default_currency",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "config"
+        ],
+        "summary": "PUT /api/config/default-currency",
+        "operationId": "put_api_config_default_currency",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/config/theme": {
+      "get": {
+        "tags": [
+          "config"
+        ],
+        "summary": "GET /api/config/theme",
+        "operationId": "get_api_config_theme",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "config"
+        ],
+        "summary": "PUT /api/config/theme",
+        "operationId": "put_api_config_theme",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/config/timezone": {
+      "get": {
+        "tags": [
+          "config"
+        ],
+        "summary": "GET /api/config/timezone",
+        "operationId": "get_api_config_timezone",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "config"
+        ],
+        "summary": "PUT /api/config/timezone",
+        "operationId": "put_api_config_timezone",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/db/firestore": {
+      "get": {
+        "tags": [
+          "db"
+        ],
+        "summary": "GET /api/db/firestore",
+        "operationId": "get_api_db_firestore",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/db/mongo": {
+      "get": {
+        "tags": [
+          "db"
+        ],
+        "summary": "GET /api/db/mongo",
+        "operationId": "get_api_db_mongo",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/exchanges": {
+      "post": {
+        "tags": [
+          "exchanges"
+        ],
+        "summary": "POST /api/exchanges",
+        "operationId": "post_api_exchanges",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "GET /api/health",
+        "operationId": "get_api_health",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/journal-entries": {
+      "get": {
+        "tags": [
+          "journal-entries"
+        ],
+        "summary": "GET /api/journal-entries",
+        "operationId": "get_api_journal_entries",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "journal-entries"
+        ],
+        "summary": "POST /api/journal-entries",
+        "operationId": "post_api_journal_entries",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/journal-entries/{id}": {
+      "delete": {
+        "tags": [
+          "journal-entries"
+        ],
+        "summary": "DELETE /api/journal-entries/{id}",
+        "operationId": "delete_api_journal_entries_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "journal-entries"
+        ],
+        "summary": "GET /api/journal-entries/{id}",
+        "operationId": "get_api_journal_entries_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/net-worth": {
+      "get": {
+        "tags": [
+          "net-worth"
+        ],
+        "summary": "GET /api/net-worth",
+        "operationId": "get_api_net_worth",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/prices": {
+      "get": {
+        "tags": [
+          "prices"
+        ],
+        "summary": "GET /api/prices",
+        "operationId": "get_api_prices",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/prices/{commodity}/{quote}": {
+      "put": {
+        "tags": [
+          "prices"
+        ],
+        "summary": "PUT /api/prices/{commodity}/{quote}",
+        "operationId": "put_api_prices_commodity_quote",
+        "parameters": [
+          {
+            "name": "commodity",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "quote",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/cache": {
+      "delete": {
+        "tags": [
+          "v1/cache"
+        ],
+        "summary": "DELETE /api/v1/cache",
+        "operationId": "delete_api_v1_cache",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/fx/rate": {
+      "get": {
+        "tags": [
+          "v1/fx"
+        ],
+        "summary": "GET /api/v1/fx/rate",
+        "operationId": "get_api_v1_fx_rate",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/retranslate": {
+      "get": {
+        "tags": [
+          "v1/retranslate"
+        ],
+        "summary": "GET /api/v1/retranslate",
+        "operationId": "get_api_v1_retranslate",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "v1/retranslate"
+        ],
+        "summary": "POST /api/v1/retranslate",
+        "operationId": "post_api_v1_retranslate",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/transaction": {
+      "post": {
+        "tags": [
+          "v1/transaction"
+        ],
+        "summary": "POST /api/v1/transaction",
+        "operationId": "post_api_v1_transaction",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/transaction/{id}": {
+      "delete": {
+        "tags": [
+          "v1/transaction"
+        ],
+        "summary": "DELETE /api/v1/transaction/{id}",
+        "operationId": "delete_api_v1_transaction_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "v1/transaction"
+        ],
+        "summary": "GET /api/v1/transaction/{id}",
+        "operationId": "get_api_v1_transaction_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "v1/transaction"
+        ],
+        "summary": "PATCH /api/v1/transaction/{id}",
+        "operationId": "patch_api_v1_transaction_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/view/accounts": {
+      "get": {
+        "tags": [
+          "v1/view"
+        ],
+        "summary": "GET /api/v1/view/accounts",
+        "operationId": "get_api_v1_view_accounts",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/view/dashboard": {
+      "get": {
+        "tags": [
+          "v1/view"
+        ],
+        "summary": "GET /api/v1/view/dashboard",
+        "operationId": "get_api_v1_view_dashboard",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/view/months": {
+      "get": {
+        "tags": [
+          "v1/view"
+        ],
+        "summary": "GET /api/v1/view/months",
+        "operationId": "get_api_v1_view_months",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/view/retranslation": {
+      "get": {
+        "tags": [
+          "v1/view"
+        ],
+        "summary": "GET /api/v1/view/retranslation",
+        "operationId": "get_api_v1_view_retranslation",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/view/transactions": {
+      "get": {
+        "tags": [
+          "v1/view"
+        ],
+        "summary": "GET /api/v1/view/transactions",
+        "operationId": "get_api_v1_view_transactions",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/view/transactions/{id}": {
+      "get": {
+        "tags": [
+          "v1/view"
+        ],
+        "summary": "GET /api/v1/view/transactions/{id}",
+        "operationId": "get_api_v1_view_transactions_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/view/years": {
+      "get": {
+        "tags": [
+          "v1/view"
+        ],
+        "summary": "GET /api/v1/view/years",
+        "operationId": "get_api_v1_view_years",
+        "responses": {
+          "default": {
+            "description": "Handler response. Request bodies, query parameters, and response schemas are omitted; handlers do not declare typed contracts."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "__session",
+        "description": "HMAC session cookie issued by POST /api/auth/google or, locally, POST /api/auth/dev."
+      }
+    }
+  },
+  "security": [
+    {
+      "sessionCookie": []
+    }
+  ]
+}

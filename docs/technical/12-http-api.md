@@ -2,6 +2,16 @@
 
 JSON, session cookie `__session`. Copy auth, rate limit, security headers, public vs protected table from `httpapi/server.go`. Amounts as strings.
 
+The machine-readable inventory is [`docs/openapi.json`](../openapi.json), generated from `(*httpapi.Server).routes()` and committed in the repo. It is path-only: one operation per table row, path parameters from `{name}`, cookie security on protected routes, and `security: []` on public routes. Bodies, query parameters, and status codes are omitted. Read the spec from that committed file.
+
+Regenerate after a route change:
+
+```bash
+go generate ./internal/httpapi
+```
+
+`TestOpenAPISpecMatchesRoutes` fails `go test ./internal/httpapi` when the committed spec drifts from `routes()`.
+
 Reports are in **functional currency \(F\)**. `reportingCommodityId` /
 `commodityId` on payloads are \(F\), so the client never guesses.
 
