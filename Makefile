@@ -6,7 +6,7 @@ LOCAL_MONGO_URI    ?= mongodb://127.0.0.1:27017/financy?directConnection=true
 
 SHELL := /bin/bash
 
-.PHONY: up down tests test clean cleans ps logs
+.PHONY: up down tests test openapi clean cleans ps logs
 
 up:
 	$(COMPOSE) -f $(COMPOSE_FILE) up -d --build
@@ -37,6 +37,10 @@ tests test:
 	@echo "Waiting for MongoDB..."
 	@$(wait_for_mongo)
 	DATABASE_URL="$(LOCAL_DATABASE_URL)" MONGO_URI="$(LOCAL_MONGO_URI)" go test ./...
+
+# Rewrite docs/openapi.json from (*httpapi.Server).routes(). No database needed.
+openapi:
+	go generate ./internal/httpapi
 
 clean cleans:
 	$(COMPOSE) -f $(COMPOSE_FILE) down -v --remove-orphans

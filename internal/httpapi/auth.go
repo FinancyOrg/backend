@@ -12,7 +12,7 @@ import (
 // without Google Identity Services.
 func (s *Server) postAuthDev(w http.ResponseWriter, r *http.Request) {
 	if s.Auth == nil || !s.Auth.DevLogin {
-		http.NotFound(w, r)
+		writeUnmatchedRoute(w)
 		return
 	}
 	if r.Header.Get("Sec-Fetch-Site") == "cross-site" {
